@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#005293">
+  <meta name="description" content="A quiz about Sweden: history, geography, music and fun facts.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sweden Quiz">
+  <title>Sweden Quiz</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- Start screen -->
+    <section id="screen-start" class="screen active">
+      <div class="flag" aria-hidden="true"></div>
+      <h1>Sweden Quiz</h1>
+      <p class="lead">History, geography, music and fun facts.</p>
+      <ul class="rules">
+        <li><strong>25</strong> questions per quiz</li>
+        <li><strong>20 seconds</strong> per question</li>
+        <li><strong>1 point</strong> per correct answer</li>
+      </ul>
+      <button id="btn-start" class="btn primary" disabled>Loading questions…</button>
+      <div id="stats" class="stats"></div>
+      <button id="btn-reset" class="btn link" hidden>Reset my progress</button>
+    </section>
+
+    <!-- Question screen -->
+    <section id="screen-quiz" class="screen" aria-live="polite">
+      <header class="quiz-top">
+        <span id="q-progress" class="pill">1 / 25</span>
+        <span id="q-category" class="pill cat">History</span>
+        <span id="q-score" class="pill">Score 0</span>
+      </header>
+      <div class="timer" role="timer" aria-label="Time left">
+        <div class="timer-track"><div id="timer-bar" class="timer-bar"></div></div>
+        <span id="timer-text" class="timer-text">20</span>
+      </div>
+      <h2 id="q-text" class="question">…</h2>
+      <div id="options" class="options"></div>
+      <p id="feedback" class="feedback" aria-live="assertive"></p>
+      <button id="btn-quit" class="btn link">Quit quiz</button>
+    </section>
+
+    <!-- Result screen -->
+    <section id="screen-result" class="screen">
+      <h1>Your score</h1>
+      <div id="final-score" class="final-score">0 / 25</div>
+      <p id="final-msg" class="lead"></p>
+      <button id="btn-again" class="btn primary">Play again</button>
+      <button id="btn-home" class="btn secondary">Home</button>
+      <details class="review">
+        <summary>Review answers</summary>
+        <ol id="review-list"></ol>
+      </details>
+    </section>
+
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
