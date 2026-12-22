@@ -21,9 +21,11 @@ It is a web app (PWA). You add it to your home screen, and then it opens like a 
 
 ## Question bank: current size
 
-**365 questions** (History 86, Geography 86, Music 75, Fun facts 118), as of 22 December 2026.
-All pass the structure check. They were also fact-checked once by a second reviewer, and 7 items were corrected.
-That is about 14 full quizzes before repeats start. It is not 4,000–6,000 yet. Add questions in batches (see below).
+**663 questions** (History 159, Geography 161, Music 150, Fun facts 193), as of 22 December 2026.
+- Batch 1: 365 questions. Fact-checked once; 7 fixed.
+- Batch 2: 298 questions (files ending in `-2.json`). Fact-checked with web searches on the uncertain items; 9 fixed and 2 duplicates removed.
+
+All questions pass the structure check. That is about 26 full quizzes before repeats start. Add more in batches (see below).
 
 ## Install on your phone
 

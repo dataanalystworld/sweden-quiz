@@ -1,6 +1,6 @@
 // Service worker: makes the quiz work offline.
 // Bump VERSION when files change so phones pick up the new version.
-var VERSION = 'sweden-quiz-v2';
+var VERSION = 'sweden-quiz-v3';
 var FILES = [
   './',
   'index.html',
