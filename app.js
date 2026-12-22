@@ -261,6 +261,32 @@
       $('btn-start').textContent = 'Could not load questions';
     });
 
+  // ---------- install button ----------
+  // Chrome/Edge on Android fire "beforeinstallprompt" when the app can be installed.
+  // Other browsers (e.g. Safari on iPhone) never do, so we show written steps instead.
+  var installEvent = null;
+  var isInstalled = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    window.navigator.standalone === true;
+  if (!isInstalled) $('install-help').hidden = false;
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    installEvent = e;
+    $('btn-install').hidden = false;
+  });
+  $('btn-install').addEventListener('click', function () {
+    if (!installEvent) return;
+    installEvent.prompt();
+    installEvent.userChoice.then(function () {
+      installEvent = null;
+      $('btn-install').hidden = true;
+    });
+  });
+  window.addEventListener('appinstalled', function () {
+    $('btn-install').hidden = true;
+    $('install-help').hidden = true;
+  });
+
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('sw.js').catch(function () { /* offline mode unavailable */ });
   }
