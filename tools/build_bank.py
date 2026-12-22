@@ -45,7 +45,7 @@ def main():
                 errors.append(f"{where}: needs 4 non-empty strings: {item!r}")
                 continue
             q, a, w1, w2 = (x.strip() for x in item)
-            if not q.endswith("?"):
+            if not (q.endswith("?") or q.endswith("?”")):  # allow a quoted title that ends in ?
                 errors.append(f"{where}: question should end with '?': {q}")
             opts = [norm(a), norm(w1), norm(w2)]
             if len(set(opts)) != 3:
